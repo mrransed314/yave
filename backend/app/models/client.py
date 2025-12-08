@@ -12,8 +12,8 @@ class Client(Base):
     telefono = Column(String)
     estado = Column(String, default="abierto")
     clasificacion = Column(String)
-    propietario_id = Column(Integer)
-    propiedad_id = Column(Integer)
+    propietario_id = Column(Integer, ForeignKey("users.id"))  # Asesor dueño del lead
+    propiedad_id = Column(Integer, ForeignKey("properties.id"))
     fuente = Column(String)
     etiquetas = Column(JSON)
     respuestas_formulario = Column(JSON)
@@ -21,7 +21,10 @@ class Client(Base):
     valor_cierre = Column(Float, default=0)
     temperatura = Column(String, default="frio")
     etapa_funnel = Column(Integer, ForeignKey("funnel_stages.id"))
+    fecha_creacion = Column(DateTime, default=datetime.utcnow)
+    fecha_actualizacion = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     chat = relationship("ChatMessage", back_populates="client")
     notas = relationship("Note", back_populates="client")
     tareas = relationship("Task", back_populates="client")
+    tags = relationship("Tag", secondary="client_tags", back_populates="clients")
