@@ -12,15 +12,23 @@ class Client(Base):
     telefono = Column(String)
     estado = Column(String, default="abierto")
     clasificacion = Column(String)
-    propietario_id = Column(Integer, ForeignKey("users.id"))  # Asesor dueño del lead
-    propiedad_id = Column(Integer, ForeignKey("properties.id"))
+    propietario_id = Column(Integer)
+    propiedad_id = Column(Integer)
     fuente = Column(String)
     etiquetas = Column(JSON)
     respuestas_formulario = Column(JSON)
     fecha_cierre = Column(DateTime)
     valor_cierre = Column(Float, default=0)
-    temperatura = Column(String, default="frio")
+    temperatura = Column(String, default="frio") # frio, tibio, caliente
     etapa_funnel = Column(Integer, ForeignKey("funnel_stages.id"))
+    
+    # GHL Parity Fields
+    ai_active = Column(Boolean, default=True)
+    requires_action = Column(Boolean, default=False)
+    score = Column(Integer, default=0)
+    intention = Column(String) # venta, arriendo, dudas, etc.
+    fuente_detallada = Column(String) # Meta Ads, Google Ads, etc.
+
     fecha_creacion = Column(DateTime, default=datetime.utcnow)
     fecha_actualizacion = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 

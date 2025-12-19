@@ -1,0 +1,58 @@
+# INSTRUCCIONES PARA INICIAR YAVE CRM
+
+Sigue estos pasos para configurar e iniciar tanto el backend como el frontend.
+
+---
+
+## 1. BACKEND (Python FastAPI)
+
+1. Abre una terminal en la carpeta: `c:\Users\andres\Desktop\info\yave\backend`
+2. **Crear Entorno Virtual (Recomendado):**
+   ```bash
+   python -m venv venv
+   .\venv\Scripts\activate
+   ```
+3. **Instalar Dependencias:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. **Inicializar Base de Datos (Crucial):**
+   Este paso crea las tablas y el usuario administrador inicial.
+   ```bash
+   python init_db.py
+   ```
+5. **Iniciar Servidor:**
+   ```bash
+   uvicorn app.main:app --reload
+   ```
+   El backend estará corriendo en: `http://localhost:8000`
+
+---
+
+## 2. FRONTEND (React Vite)
+
+1. Abre una terminal en la carpeta: `c:\Users\andres\Desktop\info\yave\frontend`
+2. **Instalar Dependencias:**
+   ```bash
+   npm install
+   ```
+3. **Iniciar Servidor de Desarrollo:**
+   ```bash
+   npm run dev
+   ```
+   El frontend estará corriendo usualmente en: `http://localhost:5173`
+
+---
+
+## 3. CREDENCIALES DE ACCESO (Admin por defecto)
+
+Una vez iniciados ambos servicios, ve a la URL del frontend e inicia sesión con:
+
+- **Correo:** admin@yave.com
+- **Contraseña:** admin123
+
+---
+
+## NOTAS:
+- Asegúrate de tener PostgreSQL corriendo y configurado según tu archivo `.env` en el backend.
+- Si instalas nuevas librerías, recuerda actualizar el `requirements.txt` o `package.json`.

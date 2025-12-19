@@ -1,0 +1,3573 @@
+LOGIN
+
+1. PANTALLA PRINCIPAL DE LOGIN
+1.1. Layout general
+Vista centrada (desktop y mobile):
+
+
+Logo en la parte superior.
+
+
+Título y subtítulo.
+
+
+Botón “Continuar con Google”.
+
+
+Separador (“o” con línea a los lados).
+
+
+Campo de correo electrónico + botón/ícono de avance.
+
+
+Enlace “Olvidé mi contraseña”.
+
+
+Texto legal (opcional) al fondo.
+
+
+1.2. Componentes
+Logo
+
+
+Ubicación: parte superior, centrado.
+
+
+Comportamiento: clic → recarga la misma pantalla.
+
+
+Título
+
+
+Texto sugerido: “Inicia sesión en YAVE”.
+
+
+Ubicación: debajo del logo, centrado.
+
+
+Botón “Continuar con Google”
+
+
+Texto: “Continuar con Google”.
+
+
+Ícono: logo de Google a la izquierda.
+
+
+Estado normal: habilitado.
+
+
+Estado hover: ligera variación de fondo.
+
+
+Estado loading: muestra spinner y deshabilita botón.
+
+
+Acción al hacer clic:
+
+
+Dispara el flujo OAuth.
+
+
+Muestra estado de carga mientras se espera respuesta.
+
+
+Separador
+
+
+Elemento visual con texto “o”.
+
+
+Dos líneas horizontales a los lados.
+
+
+Campo de correo electrónico
+
+
+Label: “Correo electrónico”.
+
+
+Placeholder: “tunombre@empresa.com”.
+
+
+Estados:
+
+
+Normal.
+
+
+Foco (borde resaltado).
+
+
+Error (borde rojo + mensaje debajo).
+
+
+Validaciones en frontend:
+
+
+No vacío.
+
+
+Formato de email válido.
+
+
+Mensajes de error:
+
+
+“Ingresa tu correo electrónico.”
+
+
+“El formato del correo no es válido.”
+
+
+Botón/ícono de avance (para login con email)
+
+
+Ícono: flecha hacia la derecha dentro del campo o al lado.
+
+
+Estado:
+
+
+Deshabilitado si el campo está vacío o formato inválido.
+
+
+Habilitado cuando el email es válido.
+
+
+Acción:
+
+
+Al hacer clic:
+
+
+Llama al backend para verificar si el usuario existe.
+
+
+Si existe → pasa a pantalla de contraseña.
+
+
+Si no existe → muestra mensaje de error.
+
+
+Enlace “Olvidé mi contraseña”
+
+
+Texto: “Olvidé mi contraseña”.
+
+
+Ubicación: debajo del campo de email, alineado a la derecha.
+
+
+Acción: redirige a la pantalla “Recuperar contraseña – Ingresar correo”.
+
+
+
+2. FLUJO “SIGN IN WITH GOOGLE”
+2.1. Paso a paso
+Usuario hace clic en “Continuar con Google”.
+
+
+Sistema abre popup/modal OAuth de Google.
+
+
+Usuario selecciona su cuenta de Google.
+
+
+Backend valida:
+
+
+Si el email existe en base de datos.
+
+
+Si el usuario tiene rol asignado (Agente o Administrador).
+
+
+Comportamientos según resultado:
+
+
+Si usuario no existe:
+
+
+Mostrar pantalla con mensaje:
+
+
+“No encontramos una cuenta asociada a este correo.”
+
+
+Botón “Volver al inicio de sesión”.
+
+
+Si usuario existe pero no tiene rol:
+
+
+Pantalla con mensaje:
+
+
+“Tu cuenta no tiene un rol asignado. Contacta al administrador.”
+
+
+Botón “Cerrar sesión” o “Volver al login”.
+
+
+Si usuario existe y tiene rol:
+
+
+Redirigir automáticamente:
+
+
+Rol Administrador → vista principal de admin (ej: /admin/dashboard).
+
+
+Rol Agente → vista principal de agente (ej: /agent/dashboard).
+
+
+Durante la validación:
+
+
+Mostrar estado de carga (“Validando tu cuenta…”) en la pantalla principal.
+
+
+
+3. FLUJO “SIGN IN CON EMAIL + PASSWORD”
+3.1. Paso 1: Ingreso de correo (en la pantalla principal)
+Usuario escribe su correo.
+
+
+El sistema valida el formato en tiempo real.
+
+
+Cuando el correo es válido, se habilita el botón/ícono de avance.
+
+
+Usuario hace clic en el botón/ícono de avance.
+
+
+3.2. Paso 2: Validación de existencia del usuario
+Backend verifica si el correo existe.
+
+
+Comportamientos:
+
+
+Si no existe:
+
+
+Mostrar mensaje debajo del campo:
+
+
+“El correo ingresado no está registrado.”
+
+
+Mantener al usuario en la pantalla de login.
+
+
+Si existe:
+
+
+Redirigir a la pantalla “Ingresar contraseña”.
+
+
+
+4. PANTALLA “INGRESAR CONTRASEÑA”
+4.1. Layout
+Título: “Ingresa tu contraseña”.
+
+
+Subtexto: “Para continuar con tu cuenta de YAVE”.
+
+
+Texto pequeño con el correo actual (ej: usuario@empresa.com).
+
+
+Campo contraseña.
+
+
+Botón primario “Iniciar sesión”.
+
+
+Enlace “Olvidé mi contraseña”.
+
+
+Enlace pequeño “Cambiar correo”.
+
+
+4.2. Componentes
+Correo mostrado
+
+
+Texto tipo: “Estás iniciando sesión como: usuario@empresa.com”.
+
+
+Puede incluir enlace “Cambiar correo”.
+
+
+Acción “Cambiar correo”: regresa a la pantalla de login principal con el campo email editable.
+
+
+Campo contraseña
+
+
+Label: “Contraseña”.
+
+
+Tipo: password.
+
+
+Opción: ícono para mostrar/ocultar contraseña.
+
+
+Estados:
+
+
+Normal.
+
+
+Foco.
+
+
+Error (con mensaje).
+
+
+Mensajes de error:
+
+
+“Ingresa tu contraseña.”
+
+
+“La contraseña es incorrecta.”
+
+
+Botón “Iniciar sesión”
+
+
+Estado normal: habilitado si el campo contraseña no está vacío.
+
+
+Estado loading: spinner mientras se validan credenciales.
+
+
+Enlace “Olvidé mi contraseña”
+
+
+Debajo del botón.
+
+
+Acción: lleva al flujo de recuperación de contraseña (pantalla “Restablecer contraseña – Ingresar correo”).
+
+
+4.3. Validación de credenciales (backend)
+Usuario hace clic en “Iniciar sesión”.
+
+
+Backend valida email + password.
+
+
+Resultados:
+
+
+Credenciales incorrectas:
+
+
+Mostrar mensaje: “Correo o contraseña incorrectos.”
+
+
+Usuario sin rol:
+
+
+Mostrar pantalla: “Tu cuenta no tiene un rol asignado. Contacta al administrador.”
+
+
+Usuario con rol válido:
+
+
+Redirigir según rol:
+
+
+Agente → vista de agente.
+
+
+Administrador → vista de admin.
+
+
+
+5. FLUJO “OLVIDÉ MI CONTRASEÑA” (UX/UI)
+5.1. Pantalla 1 – Ingresar correo
+Acceso
+
+
+Usuario hace clic en “Olvidé mi contraseña” desde:
+
+
+Pantalla principal de login o
+
+
+Pantalla de ingreso de contraseña.
+
+
+Layout
+
+
+Título: “Restablecer contraseña”.
+
+
+Subtexto: “Ingresa el correo asociado a tu cuenta para enviarte un enlace de restablecimiento.”
+
+
+Campo email.
+
+
+Botón primario: “Enviar enlace”.
+
+
+Enlace: “Volver al inicio de sesión”.
+
+
+Validaciones del campo email
+
+
+No vacío:
+
+
+Error: “Ingresa tu correo electrónico.”
+
+
+Formato válido:
+
+
+Error: “El formato del correo no es válido.”
+
+
+Acción al hacer clic en “Enviar enlace”
+
+
+Si el formulario pasa validaciones de frontend:
+
+
+Botón entra en estado loading.
+
+
+Se llama al backend para:
+
+
+Verificar existencia del correo.
+
+
+Crear token seguro si el correo existe.
+
+
+Comportamientos según respuesta backend:
+
+
+Si correo no existe:
+
+
+Mostrar mensaje:
+
+
+Opción A (directo): “El correo ingresado no está registrado.”
+
+
+Si correo existe:
+
+
+Redirigir a pantalla de confirmación (siguiente punto).
+
+
+
+5.2. Pantalla 2 – Confirmación de envío
+Layout
+
+
+Ícono de éxito (check).
+
+
+Título: “Revisa tu correo”.
+
+
+Mensaje: “Te enviamos un enlace para restablecer tu contraseña. El enlace es válido por 15–30 minutos.”
+
+
+Botón: “Volver al inicio de sesión”.
+
+
+Acciones
+
+
+Botón “Volver al inicio de sesión” → regresa a la pantalla principal de login.
+
+
+
+5.3. Lado backend (sin diseño, solo para contexto de flujo)
+Cuando el correo es válido y existe:
+Generar token único, aleatorio y encriptado.
+
+
+Guardar en password_resets:
+
+
+email
+
+
+token
+
+
+fecha de creación
+
+
+fecha de expiración
+
+
+Enviar email con enlace:
+
+
+https://yavehome.com/reset-password?token=XYZ123
+
+
+
+5.4. Pantalla 3 – Token inválido o expirado
+Escenario
+
+
+Usuario hace clic en el enlace del correo.
+
+
+Backend valida:
+
+
+Que el token exista.
+
+
+Que no esté expirado.
+
+
+Que no haya sido usado antes.
+
+
+Si token NO es válido:
+
+
+Mostrar pantalla:
+
+
+Título: “Enlace no válido o expirado”.
+
+
+Mensaje: “El enlace que utilizaste ha expirado o no es válido. Solicita uno nuevo para restablecer tu contraseña.”
+
+
+Botón: “Solicitar nuevo enlace”.
+
+
+Enlace secundario: “Volver al inicio de sesión”.
+
+
+Acción “Solicitar nuevo enlace”:
+
+
+Redirige a la pantalla de “Restablecer contraseña – Ingresar correo”.
+
+
+
+5.5. Pantalla 4 – Crear nueva contraseña (token válido)
+Escenario
+
+
+Token válido → mostrar formulario para nueva contraseña.
+
+
+Layout
+
+
+Título: “Crear nueva contraseña”.
+
+
+Subtexto: “Elige una nueva contraseña para tu cuenta.”
+
+
+Campo: Nueva contraseña.
+
+
+Campo: Confirmar contraseña.
+
+
+Botón primario: “Actualizar contraseña”.
+
+
+Enlace pequeño: “Volver al inicio de sesión” (opcional).
+
+
+Validaciones
+
+
+Nueva contraseña:
+
+
+No vacía.
+
+
+Mínimo 8 caracteres (mensaje: “La contraseña debe tener al menos 8 caracteres.”).
+
+
+Confirmar contraseña:
+
+
+Debe coincidir con la nueva.
+
+
+Mensaje si no coincide: “Las contraseñas no coinciden.”
+
+
+Acción al hacer clic en “Actualizar contraseña”
+
+
+Si pasa validaciones de frontend:
+
+
+Botón en estado loading.
+
+
+Backend:
+
+
+Encripta nueva contraseña.
+
+
+Actualiza campo password en tabla usuarios.
+
+
+Marca token como usado o lo elimina.
+
+
+
+5.6. Pantalla 5 – Contraseña actualizada
+Layout
+
+
+Ícono de éxito.
+
+
+Título: “Tu contraseña ha sido actualizada”.
+
+
+Mensaje: “Ahora puedes iniciar sesión con tu nueva contraseña.”
+
+
+Botón primario: “Iniciar sesión”.
+
+
+Acción
+
+
+Botón “Iniciar sesión” → redirige a la pantalla principal de login.
+
+
+
+6. VALIDACIÓN OBLIGATORIA DE ROL DESPUÉS DE CUALQUIER LOGIN
+Aplica igual para:
+Login con Google.
+
+
+Login con email + contraseña.
+
+
+Login después de cambio de contraseña.
+
+
+Paso a paso
+Usuario se autentica correctamente.
+
+
+Backend obtiene el usuario y su rol.
+
+
+Casos:
+
+
+Sin rol:
+
+
+Mostrar pantalla:
+
+
+Título: “Acceso pendiente de configuración”.
+
+
+Mensaje: “Tu cuenta aún no tiene un rol asignado. Contacta al administrador.”
+
+
+Botón: “Cerrar sesión” → vuelve al login.
+
+
+Rol Agente:
+
+
+Redirigir a interfaz de agente.
+
+
+Rol Administrador:
+
+
+Redirigir a interfaz de administrador.
+
+
+
+
+
+ESTILO DE MENU.
+
+
+
+✅ MENÚ – AGENTE
+LINK VISITO: https://app.visitoai.com/auth/login?_gl=1*ahk3hw*_gcl_au*NzEzMDkyODQwLjE3NjAwNTM2MjM.*_ga*MTg0MDU3NDY1OC4xNzQ5MTU0MDU5*_ga_NJKVZRPM8V*czE3NjQ3MjU2NzEkbzI5JGcxJHQxNzY0NzI1Nzc0JGo2MCRsMCRoMA..
+Usuario: christianvcaro@gmail.com
+Contraseña: QWERTYUIOP 2025 *
+1. Conversaciones
+Módulo donde el agente encuentra todas las conversaciones asignadas: WhatsApp, SMS, email y demás canales conectados.
+Permite responder en tiempo real, filtrar conversaciones, revisar historiales y hacer seguimiento completo de cada cliente.
+
+
+estilo del modulo 
+2. Calendarios
+Aquí el agente administra todas sus citas y eventos.
+ Puede ver su disponibilidad, confirmar reuniones, reprogramar, cancelar y sincronizar su agenda con calendarios externos.
+
+
+
+
+3. Contactos
+Reúne toda la información de clientes y prospectos.
+ Permite ver su perfil, historial de comunicación, actividades recientes y notas, facilitando un seguimiento personalizado.
+4. Clientes Potenciales
+Sección dedicada a la gestión de leads provenientes de formularios, campañas y canales digitales.
+ Aquí el agente puede clasificarlos, actualizar su avance, marcar oportunidades y seguir el embudo de ventas.
+5. DASHBOARD
+
+Seccion donde el agente encontrara sus métricas: cuantas llamadas lleva, cuantas le han contestado, numero de chats, y leads en todos los estados.
+7. Mi perfil
+Permite a cada usuario modificar sus datos personales, correo, foto de perfil, contraseña y preferencias individuales de notificación.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+✅ MENÚ – ADMINISTRADOR
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/company
+1. Perfil de empresa
+Configuración general de la empresa: nombre, información legal, datos de contacto, branding, logotipos y preferencias globales.
+
+
+
+2. Mi perfil
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/profile
+Permite a cada usuario modificar sus datos personales, correo, foto de perfil, contraseña y preferencias individuales de notificación.
+
+
+3. Facturación
+LINK:
+Módulo para administrar el plan actual, métodos de pago, historial de facturas, recibos y gestión de suscripciones.
+
+
+4. Colaboradores:
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/staff/team?tab=team
+
+Aquí se gestionan todos los usuarios del sistema: creación de cuentas, asignación de roles, permisos, accesos y administración del equipo.
+
+
+5. Clientes Potenciales & Pipeline
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/crm-settings
+Sección donde el administrador configura el proceso de ventas:
+ pipelines, etapas del embudo, reglas de seguimiento, prioridades y cómo se clasifican o distribuyen los leads.
+
+
+6. Automatización
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/automation
+Módulo para crear flujos automáticos que ejecutan acciones sin intervención humana:
+ envío de mensajes, asignación de leads, secuencias de comunicación, disparadores y procesos internos.
+
+
+7. Calendarios
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/calendars
+Configuración central de calendarios de todo el equipo.
+ Permite definir disponibilidades, tipos de citas, reglas de reserva y sincronización global.
+
+
+8. Sistema telefónico
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/phone_system?tab=manage
+Administración de números telefónicos, IVR, enrutamiento de llamadas, buzones de voz y ajustes generales de telefonía.
+9. WhatsApp
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/whatsapp?tab=numbers
+Configuración de la API oficial de WhatsApp: números conectados, plantillas aprobadas, métricas y reglas de mensajería.
+10. Objetos
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/objects
+
+Personalizar contactos, oportunidades y compañías. Añadir campos, o quitar. El usuario puede modificar las cosas a su preferencia.
+11. Campos personalizados
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/fields
+Permite crear campos adicionales que se integran en contactos, leads, formularios y otros objetos.
+ Ideal para adaptar la plataforma a las necesidades específicas de la empresa.
+11. Integraciones
+
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/integrations/list
+Módulo para conectar aplicaciones externas: CRMs, herramientas de marketing, sistemas de pago, plataformas de mensajería, entre otros.
+12. Etiquetas
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/tags
+Espacio para crear y administrar tags que permitan clasificar contactos, leads, conversaciones y procesos de manera organizada.
+13. Registros de auditoría
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/audit/logs
+
+Historial completo de acciones realizadas en el sistema: inicios de sesión, cambios en datos, configuraciones, ediciones o eliminaciones.
+ Herramienta esencial para control interno y seguridad.
+
+✅ SECCIÓN: Gestión de Propiedades
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Esta sección permite al usuario crear, visualizar, actualizar y eliminar propiedades en la plataforma.
+ Incluye gestión de imágenes, códigos únicos y formularios dinámicos según el tipo de inmueble.
+
+🏡 1. Listado de propiedades
+En esta vista el usuario podrá:
+Ver todas sus propiedades registradas.
+
+
+Buscar propiedades por código, dirección, ciudad o agente propietario.
+
+
+Filtrar por:
+
+
+Tipo de inmueble
+
+
+Tipo de operación (venta/arriendo)
+
+
+Estado (activo, pausado, eliminado, vendido/no disponible)
+
+
+Ciudad
+
+
+Fecha de registro
+
+
+Cada propiedad mostrará:
+Miniatura de imagen principal
+
+
+Código único (CI0001, CI0002, etc.)
+
+
+Título
+
+
+Tipo de inmueble
+
+
+Tipo de operación
+
+
+Estado
+
+
+Fecha de creación
+
+
+Botones rápidos: Editar, Ver, Eliminar, Pausar publicación
+
+
+
+➕ 2. Crear nueva propiedad
+Al crear un inmueble, debe abrirse un formulario dividido por secciones:
+
+A. Información general (campos obligatorios)
+Código único automático (generado desde la tabla captaciones)
+
+
+Título del inmueble
+
+
+Descripción detallada
+
+
+Tipo de operación (Venta / Arriendo)
+
+
+Tipo de inmueble (Casa, Apartamento, Oficina, Local, Bodega, Lote, Finca, etc.)
+
+
+Precio
+
+
+Dirección completa
+
+
+Ciudad
+
+
+Barrio
+
+
+Metros cuadrados totales
+
+
+Fecha de registro (automática)
+
+
+Agente propietario / Captador (se llena con el usuario logueado)
+
+
+
+B. Campos condicionales según tipo de inmueble
+🟦 Si el tipo es Casa o Apartamento:
+Habitaciones
+
+
+Baños
+
+
+Parqueadero
+
+
+Estrato
+
+
+Piso (si aplica)
+
+
+Administración (valor mensual)
+
+
+🟩 Si el tipo es Oficina o Local:
+Baños
+
+
+Parqueaderos
+
+
+Área privada
+
+
+Área construida
+
+
+Ubicación dentro del centro comercial o edificio
+
+
+Canon de administración
+
+
+🟫 Si el tipo es Bodega:
+Área total
+
+
+Área de oficinas
+
+
+Altura
+
+
+Muelles de carga
+
+
+🟩 Si el tipo es Lote / Terreno:
+Área total
+
+
+Frente y fondo
+
+
+Uso permitido (residencial, comercial, mixto)
+
+
+🟧 Si es Finca / Campestre:
+Área total
+
+
+Área construida
+
+
+Habitaciones
+
+
+Baños
+
+
+Piscina / Zona BBQ / Lago / Casa de mayordomo (checkbox de amenities)
+
+
+
+📁 C. Cargue de imágenes
+Máximo: 20 imágenes
+
+
+Formatos permitidos: JPG, PNG, WEBP
+
+
+Debe mostrarse vista previa antes de subir
+
+
+Al subir imágenes se crea automáticamente una carpeta con el nombre del código único:
+ /files/public_html/Los_Lagos_2025/CIxxxx/
+
+
+El usuario puede:
+
+
+Reordenar imágenes
+
+
+Seleccionar imagen principal
+
+
+Eliminar individualmente
+
+
+Reemplazar imágenes
+
+
+
+🧩 D. Características del inmueble
+Características interiores (selección múltiple)
+Ejemplo:
+Cocina integral
+
+
+Piso en porcelanato
+
+
+Clóset empotrado
+
+
+Gas natural
+
+
+Balcón
+
+
+Estudio
+
+
+Zona de ropas
+
+
+Se cargan dinámicamente desde la tabla caracteristicas_interiores.
+Características exteriores (selección múltiple)
+Ejemplo:
+Portería 24/7
+
+
+Piscina
+
+
+Gimnasio
+
+
+Zonas verdes
+
+
+Parque infantil
+
+
+BBQ
+
+
+Salón social
+
+
+Relación manejada en tablas intermedias:
+ inmuebles_caracteristicas_interiores y inmuebles_caracteristicas_exteriores.
+
+📝 E. Información avanzada
+Año de construcción
+
+
+Administración (valor)
+
+
+Antigüedad
+
+
+Estrato
+
+
+Disponibilidad inmediata (sí/no)
+
+
+Permite mascotas
+
+
+Amoblado (sí/no)
+
+
+Link del video tour / YouTube / Drive
+
+
+
+📊 3. Detalle de la propiedad (vista individual)
+Incluye:
+Galería de imágenes
+
+
+Información completa
+
+
+Mapa del inmueble (API Maps opcional)
+
+
+Historial de cambios
+
+
+Historial de agentes
+
+
+Botón para descargar ficha técnica en PDF
+
+
+Botón para obtener link público del inmueble
+
+
+
+🛠️ 4. Acciones principales
+Editar
+
+
+Duplicar propiedad (mantiene imágenes opcionalmente)
+
+
+Pausar publicación (no borrar)
+
+
+Eliminar
+
+
+Asignar a otro agente
+
+
+Registrar cliente interesado
+
+MODULO DASHBOARD
+
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/dashboard
+
+
+
+Aquí en esta ventana es para que los clientes (equipos comerciales) puedan ver todos los datos necesarios para tomar decisiones. Nosotros podríamos darles unos sugeridos, pero la idea es que ellos lo puedan personalizar como quieran. Esto se debe poder filtrar por fecha.
+El dashboard debe ser modular, personalizable y filtrable por fecha, con opción de activar o desactivar cada tarjeta o gráfico.
+
+1. MÉTRICAS DE ADQUISICIÓN (ENTRADA DEL FUNNEL)
+1.1. Leads entrantes (obligatorio)
+Total de leads entrantes en el periodo seleccionado.
+
+
+Posibilidad de ver:
+
+
+Por día
+
+
+Por hora
+
+
+Por canal (si se activa)
+
+
+1.2. Comparar crecimiento vs periodo anterior (OPCIONAL)
+Interruptor ON/OFF:
+
+
+Si está ON → muestra % de cambio vs periodo anterior.
+
+
+Si está OFF → solo muestra el valor actual.
+
+
+1.3. CPL (Costo por Lead) — opcional
+Si el cliente conecta sus campañas:
+
+
+Mostrar CPL promedio.
+
+
+CPL por fuente.
+
+
+CPL mínimo / máximo.
+
+
+1.4. Mejor anuncio (si hay conexión con ads)
+Anuncio con:
+
+
+Mejor volumen
+
+
+Mejor costo por resultado
+
+
+Mejor tasa de avance en embudo (opcional)
+
+
+
+2. MÉTRICAS DE CALIDAD DEL LEAD
+2.1. Temperatura (removido)
+→ Lo reemplazamos por algo más útil:
+2.2. Leads por etapa del embudo (TOTAL + OPCIÓN DE FILTRAR POR CANAL)
+Esta es la visual principal.
+Estructura:
+Etapas:
+Nuevo
+
+
+Contactado
+
+
+En conversación
+
+
+Visita agendada
+
+
+Visita realizada
+
+
+Negociación
+
+
+Cierre ganado
+
+
+Cierre perdido
+
+
+Vista:
+Barras o columnas.
+
+
+Muestra TOTAL por etapa.
+
+
+Dropdown adicional:
+
+
+“Ver por canal” → actualiza gráfico.
+
+
+Canales:
+Facebook Ads
+
+
+Google Ads
+
+
+WhatsApp
+
+
+Orgánico
+
+
+Evento
+
+
+Referido
+
+
+Landing Page
+
+
+
+3. MÉTRICAS DE INTENCIÓN DECLARADA (OPCIONAL)
+3.1. Distribución por intención declarada
+Depende de si el cliente lo usa.
+Ejemplos:
+Vivienda
+
+
+Inversión
+
+
+Airbnb
+
+
+Segunda vivienda
+
+
+Ahorro
+
+
+Curioso
+
+
+Vista:
+Dona o barras.
+
+
+Filtro opcional por canal.
+
+
+
+4. MÉTRICAS DE CONTACTO (ESTAS SON CRÍTICAS)
+Estas se mantienen EXACTAMENTE como las definiste:
+4.1. Tiempo de primera respuesta promedio
+Vista: número + comparación (opcional).
+
+
+Filtrable por:
+
+
+Agente
+
+
+Canal
+
+
+Proyecto
+
+
+Fecha
+
+
+4.2. Conversaciones abiertas
+Chats activos (IA + humanos).
+
+
+4.3. Conversaciones administradas por IA
+Número de chats actualmente sostenidos por IA.
+
+
+4.4. Conversaciones intervenidas por asesor
+Chats que la IA escaló a humano.
+
+
+4.5. Conversaciones que requieren acción
+Chats marcados como “Revisión”.
+
+
+Estas métricas deben tener estado de alerta:
+Si “Requiere acción” supera un límite predefinido → tarjeta roja o amarilla.
+
+
+
+5. MÉTRICAS DE VISITAS Y CALENDARIO
+5.1. Total de citas
+Físicas
+
+
+Virtuales
+
+
+Totales
+
+
+5.2. Tasa de asistencia
+% de citas realizadas vs citas agendadas.
+
+
+5.3. Citas del día
+Lista pequeña
+
+
+Prioridad: próximas 2 horas arriba.
+
+
+
+6. MÉTRICAS DE NEGOCIACIÓN Y CIERRE
+6.1. Cierres ganados (unidades)
+6.2. Valor de cierres (dinero)
+6.3. Ticket promedio
+6.4. Tiempo promedio de cierre
+Tiempo desde lead nuevo → cierre.
+
+
+Opcional:
+Mostrar comparación vs periodo anterior.
+
+
+
+7. MÉTRICAS DE EQUIPO COMERCIAL
+7.1. Rendimiento por asesor (tabla)
+Columnas:
+Nuevos leads asignados
+
+
+Contactos efectivos
+
+
+Citas creadas
+
+
+Citas asistidas
+
+
+Cierres ganados
+
+
+Valor de cierres
+
+
+Tiempo de respuesta
+
+
+Chats que requieren acción
+
+
+7.2. Saturación por asesor
+Leads activos vs capacidad estimada.
+
+
+
+8. MÉTRICAS DE IA
+8.1. Respuestas enviadas por IA
+8.2. Escalaciones a humano
+8.3. Tiempo ahorrado al equipo
+Estimado en minutos/horas por día.
+
+
+
+9. MÉTRICAS DE REMARKETING
+9.1. Leads reactivados
+9.2. Cierres por remarketing
+9.3. Recuperación de leads fríos
+
+10. MÉTRICAS DE INVENTARIO / PROPIEDADES (OPCIONAL)
+10.1. Propiedades más consultadas
+10.2. Propiedades con más citas agendadas
+10.3. Propiedades con más cierres
+
+11. MÓDULO DE PERSONALIZACIÓN DEL DASHBOARD
+El usuario puede:
+Activar o desactivar tarjetas.
+
+
+Arrastrar para reordenar tarjetas.
+
+
+Guardar presets de visuales (ej: “rendimiento agente”, “embudo”, “finanzas”).
+
+
+Ver el dashboard por agente o por equipo.
+
+
+Configurar límites de alerta para tarjetas críticas:
+
+
+Tiempo de respuesta
+
+
+Chats que requieren acción
+
+
+Citas pendientes
+
+
+INFORMACIÓN DEL CLIENTE:
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/opportunities/list/lTeIx5HuF9356Hg9taCM?tab=Informaci%C3%B3n+del+cliente+potencial
+
+INFORMACIÓN IMPORTANTE:
+NOMBRE DEL CLIENTE
+CORREO
+TELEFONO
+FUNNEL: De donde viene
+ESTADO: ABIERTO/CERRADO - si el lead sigue vivo o ya el asesor lo cerró y queda en la base de datos para hacer remarketing.
+CLASIFICACIÓN GENERAL: Venta, arriendo
+PROPIETARIO: El asesor dueño del LEAD.
+PROPIEDAD: Por la que está interesado.
+FUENTE: Por donde llego ese LEAD (Facebook, google ads, referido, Evento, etc). Las fuentes vienen por defecto pero siempre uno puede añadir. Cuando el usuario haga clic, el va a poder ver de que parte viene el
+ETIQUETAS
+RESPUESTAS A LAS PREGUNTAS QUE SE LES HIZO POR REDES SOCIALES
+FECHA DE CIERRE: Fecha en el que se cerró el negocio.
+VALOR DEL CIERRE: Valor por el que se cerró el negocio.
+
+
+1. LAYOUT GENERAL
+Vista dividida en 2 columnas:
+
+
+Columna izquierda (fija, estrecha)
+Lista de pestañas:
+Información del cliente potencial
+
+
+Reservar/actualizar cita
+
+
+Tareas
+
+
+Notas
+
+
+Pagos
+
+
+Cada pestaña funciona como un “tab vertical”.
+ Al hacer clic, cambia el contenido de la columna derecha.
+Columna derecha (principal)
+Muestra el contenido correspondiente a la pestaña seleccionada.
+
+2. PESTAÑA 1: INFORMACIÓN DEL CLIENTE POTENCIAL
+2.1. Estructura interna (en la derecha)
+Dividir en bloques:
+Datos básicos
+
+
+Negocio / Estado del lead
+
+
+Propiedad / Proyecto
+
+
+Fuente
+
+
+Etiquetas
+
+
+Respuestas a preguntas
+
+
+Datos de cierre
+
+
+2.2. Campos por bloque
+1) Datos básicos
+Nombre del cliente
+
+
+Correo
+
+
+Teléfono
+
+
+Propietario (asesor)
+
+
+2) Negocio / Estado del lead
+FUNNEL (de dónde viene / secuencia/campaña)
+
+
+ESTADO (ABIERTO / CERRADO)
+
+
+Clasificación general (Venta / Arriendo)
+
+
+3) Propiedad / Proyecto
+Propiedad por la que está interesado
+
+
+Proyecto (si aplica)
+
+
+4) Fuente
+Fuente (Facebook, Google Ads, Referido, Evento, etc.)
+
+
+Sub-fuente / detalle (solo lectura, opcional)
+
+
+5) Etiquetas
+Selector múltiple de etiquetas
+
+
+6) Respuestas a preguntas
+Listado de campos tipo:
+
+
+Pregunta 1
+
+
+Pregunta 2
+
+
+Pregunta 3
+
+
+…
+
+
+Cada uno con la respuesta de redes sociales / formularios.
+
+
+7) Datos de cierre
+Fecha de cierre
+
+
+Valor del cierre
+
+
+
+3. PESTAÑA 2: RESERVAR / ACTUALIZAR CITA
+Contenido en el lado derecho:
+Lista de citas existentes del lead (cronológica).
+
+
+Formulario para crear / actualizar cita:
+
+
+Tipo de cita: Física / Virtual
+
+
+Fecha
+
+
+Hora
+
+
+Duración
+
+
+Lugar (dirección o enlace de videollamada)
+
+
+Notas de la cita
+
+
+Botón “Guardar / Actualizar cita”.
+
+
+
+4. PESTAÑA 3: TAREAS
+Contenido en el lado derecho:
+Lista de tareas del lead:
+
+
+Título
+
+
+Fecha y hora
+
+
+Estado (Pendiente / Vencida / Completada)
+
+
+Formulario “Nueva tarea”:
+
+
+Título
+
+
+Fecha y hora
+
+
+Recordatorio (on/off)
+
+
+Botones:
+
+
+Marcar como completada
+
+
+Editar tarea
+
+
+Eliminar tarea
+
+
+
+5. PESTAÑA 4: NOTAS
+Contenido en el lado derecho:
+Campo grande para escribir nueva nota.
+
+
+Botón “Guardar nota”.
+
+
+Listado de notas anteriores:
+
+
+Fecha y hora
+
+
+Autor
+
+
+Texto de la nota
+
+
+
+6. PESTAÑA 5: PAGOS
+Contenido en el lado derecho:
+Resumen del negocio:
+
+
+Valor del cierre
+
+
+Estado de pago (Pagado / Parcial / Pendiente)
+
+
+Tabla de pagos:
+
+
+Fecha
+
+
+Monto
+
+
+Método de pago
+
+
+Estado (Confirmado / Pendiente)
+
+
+Botón “Registrar pago”:
+
+
+Monto
+
+
+Fecha
+
+
+Método
+
+
+Comentarios
+
+
+
+VISTA DE CHAT:
+
+LINK: https://www.youtube.com/watch?v=CF3bEqKpR-Y
+
+
+Aquí es muy importante la ventana del chat, como si fuera un whatsapp, a la derecha está toda la información del cliente. y es muy importante las ETIQUETAS, es decir la etapa en la que el LEAD está. 
+
+Tiene 3 etiquetas el chat: 
+1. El proyecto o el inmueble por el cual está interesado.
+2. La etapa del lead.
+3. Si está frío, tibio o caliente. (Miremos si es necesario está opción ya que la etapa tambien dice si el lead está caliente, pero visualmente podría ser mejor para los agentes). 
+
+En la parte derecha debería haber una serie de botones:
+Llamar hace una llamada.
+Chat: Abre la ventana del chat
+Etiquetas: Son etiquetas que las inmobiliarias pueden poner, por ejemplo: Cliente_evento: Clientes que llegaron a un evento.
+Notas: Las notas que el asesor escribe durante una llamada o cosas importantes para que no se olviden o que otro asesor sepa.
+Tareas: las tareas son muy importantes por que es cuando el cliente te dice llámame a las 3:30PM. En los CRMs normales no sale un push, ni una notificación. Deberíamos hacer un pop up que salga, haga ruido y no se quite hasta que se confirme. que sea como una alarma.
+Calendario - Aquí se agendan las citas manualmente. Puede ser física o virtual.
+
+
+Aquí se filtra automáticamente los chats que requieren la intervención humana.
+
+1.1. Pestaña de chat “Todos”
+Muestra todos los chats y cada chat debe incluir las 4 etiquetas obligatorias:
+Proyecto
+
+
+Etapa del embudo
+
+
+Estado del lead (Frío / Tibio / Caliente)
+
+
+“Revisión” (si necesita intervención humana)
+
+
+1.2. Pestaña “Requiere tu acción”
+Muestra solo los chats marcados como “Revisión”, es decir, los que requieren intervención humana.
+
+2. ESTRUCTURA DE CADA CHAT EN LA LISTA
+Cada ítem de la lista debe contener:
+2.1. Parte izquierda
+Foto/avatar del lead.
+
+
+Nombre del lead.
+
+
+Último mensaje (preview).
+
+
+Hora del último mensaje.
+
+
+Badge de mensajes no leídos (si aplica).
+
+
+2.2. Parte derecha (etiquetas)
+Las etiquetas deben aparecer en una sola línea si es posible o con wrap:
+Etiqueta de proyecto
+
+
+Color principal del proyecto.
+
+
+Texto corto del nombre.
+
+
+Etiqueta de etapa
+
+
+Ejemplo: “Nuevo”, “En conversación”, “Visita agendada”, “Negociación”, etc.
+
+
+Etiqueta de estado (frío/tibio/caliente)
+
+
+Colores sugeridos:
+
+
+Frío → azul
+
+
+Tibio → amarillo
+
+
+Caliente → rojo
+
+
+Etiqueta “Revisión”
+
+
+Aparece solo cuando la IA marca que requiere intervención humana.
+
+
+Color rojo.
+
+
+
+3. BARRA SUPERIOR DE ACCIONES (DENTRO DEL CHAT ABIERTO)
+Sobre la ventana de chat, siempre visibles, deben ir estos iconos:
+Llamar
+
+
+Abre modal: llamar vía VoIP / copiar número.
+
+
+Notas
+
+
+Abre panel lateral con notas internas.
+
+
+Tareas
+
+
+Abre panel con tareas del lead.
+
+
+Calendario
+
+
+Abre modal de agenda de cita (física/virtual).
+
+
+Detalles del cliente
+
+
+Abre panel derecho de información completa del lead.
+
+
+Botón: Pausar IA
+
+
+Switch ON/OFF.
+
+
+Estados:
+
+
+ON → “IA activa”
+
+
+OFF → “IA pausada”
+
+
+Cuando OFF: IA deja de responder automáticamente.
+
+
+
+4. BARRA SUPERIOR DE LA LISTA DE CHATS (IZQUIERDA)
+Justo encima de la lista de chats deben ir cuatro elementos:
+4.1. Botón “Nueva conversación”
+Abre modal para iniciar un chat manual.
+4.2. Barra de búsqueda
+Campo para buscar por:
+Nombre del lead
+
+
+Teléfono
+
+
+Correo
+
+
+Proyecto
+
+
+4.3. Ícono de filtro
+Al pulsarlo abre un panel lateral con los filtros.
+4.4. Ícono para refrescar la lista (opcional)
+Recarga la lista de chats.
+
+5. PANEL DE FILTROS (LATERAL)
+El ícono de filtro abre un panel lateral.
+ Aquí están los filtros recomendados:
+
+5.1. Filtro por Fecha
+Hoy
+
+
+Ayer
+
+
+Últimos 7 días
+
+
+Últimos 30 días
+
+
+Rango personalizado
+
+
+Función:
+Filtra chats por fecha del último mensaje recibido o enviado.
+
+5.2. Filtro por Canal
+WhatsApp
+
+
+Webchat
+
+
+Instagram (si aplica)
+
+
+Facebook Messenger (si aplica)
+
+
+Canal desconocido (opcional)
+
+
+Función:
+Muestra solo conversaciones de ese canal de origen.
+
+5.3. Filtro por Fuente
+(Se refiere al origen del lead)
+Meta Ads
+
+
+Google Ads
+
+
+Orgánico
+
+
+Referido
+
+
+Evento
+
+
+WhatsApp directo
+
+
+Landing Page
+
+
+Otros
+
+
+Función:
+Filtrar solo contactos provenientes de una campaña o fuente específica.
+
+5.4. Filtro por Asesor asignado
+Lista de todos los asesores.
+
+
+Opción “Sin asignar”.
+
+
+Función:
+Permite revisar cargas de trabajo o reasignaciones.
+
+5.5. Filtro por Proyecto
+Lista de todos los proyectos/inmuebles activos.
+
+
+Función:
+Muestra solo leads de un proyecto específico.
+
+5.6. Filtro por Etapa del embudo
+Ejemplos:
+Nuevo
+
+
+Contactado
+
+
+En conversación
+
+
+Visita agendada
+
+
+Visita realizada
+
+
+Negociación
+
+
+Cierre
+
+
+Postventa
+
+
+Función:
+Permite al líder comercial hacer seguimiento puntual.
+
+5.7. Filtro por Estado (frío/tibio/caliente)
+Frío
+
+
+Tibio
+
+
+Caliente
+
+
+Función:
+Permite priorizar clientes según interés.
+
+5.8. Filtro por Chats que requieren acción
+Toggle ON/OFF
+
+
+Si está ON, solo muestra chats marcados como “Revisión”.
+
+
+
+6. LÓGICA DEL ESTADO “NECESITA REVISIÓN”
+La IA marca un chat como “Revisión” en estos casos:
+El lead pide explícitamente hablar con un humano.
+
+
+La IA detecta dudas que no puede resolver.
+
+
+El lead pide llamada, agendamiento o consulta compleja.
+
+
+Hay tarea vencida y requiere acción.
+
+
+Hay cita programada para ya.
+
+
+Ese estado activa:
+Etiqueta roja en la lista.
+
+
+Alerta visual en la pestaña.
+
+
+Banner dentro del chat.
+
+
+
+7. BANNER EN LA PARTE SUPERIOR DE LA VENTANA DE CHAT
+7.1. Estado IA administrando
+Color azul/verde.
+
+
+Texto: “La IA está administrando esta conversación.”
+
+
+Botón: “Pausar IA”.
+
+
+7.2. Estado Requiere tu acción
+Color rojo.
+
+
+Texto: “Este chat requiere tu acción.”
+
+
+Botón: “Asumir chat”.
+
+
+
+
+
+
+
+
+VISTA FUNNEL
+LINK: https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/opportunities/list
+
+
+
+
+
+Le puedes añadir a las tarjetas la funcionalidad del boton: SOLO FIJATE EN EL BOTÓN ROJO.
+Esta es smarthome, los botones son de gran ayuda visual. 
+ROJO: Cuando la fecha de la tarea ya está vencida
+VERDE: Cuando la fecha de la tarea aún no ha pasado.
+GRIS: Cuando no tiene ninguna tarea programada.
+
+
+Esta ventana es Funnel de ventas: Todas las etapas comerciales. Lo que te dije, esto es algo muy personal de cada inmobiliaria, podríamos tener un template pero darle la posibilidad a ellos que lo modifiquen y pongan los pasos que quieran y como quieran llamarlos.
+
+Hay inmobiliarias que les gusta tener varios FUNNELS, entonces darles la posibilidad de tener 1 o más.
+
+Hay asesores que les gusta la vista de chat y a otros la vista de funnel. Esto depende mucho de donde hayan trabajado y como lo hayan hecho. Si les tocaba vender por whatsapp les gusta más la vista de chat. Si manejan CRM les gusta más la vista del funnel.
+
+En esta vista también es importante los botones.
+En la parte derecha debería haber una serie de botones:
+Llamar hace una llamada.
+Chat: Abre la ventana del chat
+Etiquetas: Son etiquetas que las inmobiliarias pueden poner, por ejemplo: Cliente_evento: Clientes que llegaron a un evento.
+Notas: Las notas que el asesor escribe durante una llamada o cosas importantes para que no se olviden o que otro asesor sepa.
+Tareas: las tareas son muy importantes por que es cuando el cliente te dice llámame a las 3:30PM. En los CRMs normales no sale un push, ni una notificación. Deberíamos hacer un pop up que salga, haga ruido y no se quite hasta que se confirme. que sea como una alarma.
+Calendario - Aquí se agendan las citas manualmente. Puede ser física o virtual.
+Seria muy interesante que cada etapa del embudo pueda tener su propio agente y el agente IA pueda desplazar a las personas por cada etapa del embudo.
+
+1. LAYOUT GENERAL
+La vista “Clientes Potenciales” funciona como el Funnel de Ventas en formato Kanban, donde cada lead aparece en una columna según su etapa del embudo.
+1.1. Barra superior (persistente)
+Contiene:
+Selector de Proyecto (dropdown grande).
+
+
+Contador de leads: “13.033 clientes potenciales”.
+
+
+Botón de vista:
+
+
+Kanban / Tablero
+
+
+Lista
+
+
+Botón “Añadir oportunidad” (crear lead manualmente).
+
+
+Botón “Filtros avanzados”.
+
+
+Botón “Ordenar”.
+
+
+Buscador global (nombre, teléfono, correo).
+
+
+Reglas del buscador:
+Debe encontrar por coincidencia parcial.
+
+
+Debe permitir pegar número telefónico completo o parcial.
+
+
+
+2. COLUMNAS DEL FUNNEL (KANBAN)
+Cada columna representa una etapa del embudo:
+Nuevo
+
+
+Contactado
+
+
+En conversación
+
+
+Primera llamada
+
+
+Segunda llamada
+
+
+Tercera llamada
+
+
+Visita agendada
+
+
+Visita realizada
+
+
+Negociación
+
+
+Cierre ganado
+
+
+Cierre perdido
+
+
+Cada columna muestra:
+Nombre de la etapa
+
+
+Cantidad de leads
+
+
+Valor total estimado (si aplica)
+
+
+Cards ordenadas del lead más reciente arriba
+
+
+
+3. LA TARJETA DEL LEAD (CARD)
+La tarjeta es el corazón del Funnel.
+ Debe ser compacta, súper accionable y legible incluso con muchas tarjetas en pantalla.
+3.1. Información visible obligatoria en la tarjeta
+Nombre del cliente
+
+
+Iniciales o avatar del lead (superior derecha)
+
+
+Fuente del lead
+
+
+Facebook
+
+
+Google Ads
+
+
+WhatsApp
+
+
+Referido
+
+
+Evento
+
+
+Orgánico
+
+
+Etiqueta principal
+
+
+Inversión
+
+
+Segunda vivienda
+
+
+Airbnb
+
+
+Lead frío / tibio / caliente
+
+
+Proyecto / Propiedad (si aplica)
+
+
+Última interacción
+
+
+“Hace X min / X horas / X días”
+
+
+Propietario (asesor asignado) (si el usuario tiene rol admin o permisos)
+
+
+
+4. ACCIONES RÁPIDAS EN LA TARJETA (ICONOS)
+Fila de iconos siempre visible y táctil:
+Llamar
+
+
+Enviar mensaje / abrir chat
+
+
+Etiquetas
+
+
+Notas
+
+
+Tareas
+
+
+Calendario
+
+
+Ficha completa del cliente (abre la vista de información del cliente)
+
+
+Cada icono debe tener tooltip.
+
+5. INDICADORES INTELIGENTES DE ESTADO
+Estos ayudan a ventas a saber qué atender primero.
+En la tarjeta deben aparecer los siguientes micro-estados:
+Punto rojo: requiere acción
+
+
+Icono IA activa: la IA está manejando el chat
+
+
+Icono IA pausada: la IA está desactivada para este lead
+
+
+Icono de cita: hay cita en próximas 24 horas
+
+
+Icono de tarea pendiente (sustituido por el nuevo botón que definimos más abajo)
+
+
+
+6. INDICADOR DE TAREAS (BOTÓN NUEVO)
+6.1. Ubicación
+En la esquina superior derecha de la tarjeta, junto a las iniciales del asesor:
+[ Indicador tareas ]  [ Iniciales asesor ]
+
+El indicador va a la izquierda de las iniciales.
+6.2. Estados del botón
+NO se muestra
+
+
+Si el lead no tiene tareas pendientes.
+
+
+BOTÓN VERDE → Tiene tareas pendientes futuras
+
+
+Hay al menos una tarea con fecha > ahora y estado = Pendiente.
+
+
+BOTÓN ROJO → Tiene tareas vencidas
+
+
+Hay al menos una tarea con fecha ≤ ahora y estado = Pendiente.
+
+
+6.3. Lógica
+Reglas:
+Si hay tareas vencidas → mostrar botón rojo.
+Sino, si hay tareas futuras pendientes → mostrar botón verde.
+Sino → no mostrar nada.
+
+6.4. Acción del botón
+Al hacer clic:
+Abre el panel de Tareas del lead (modal o sidebar).
+
+
+Muestra las tareas en orden cronológico.
+
+
+Marca en rojo las vencidas.
+
+
+Permite editar o marcar como completada.
+
+
+6.5. Actualización automática
+Cuando el usuario completa o modifica una tarea:
+El indicador se actualiza sin recargar la página.
+
+
+Cambia de rojo → verde → oculto según el caso.
+
+
+6.6. Tooltips
+Rojo:
+ “Tienes tareas vencidas para este cliente.”
+
+
+Verde:
+ “Tienes tareas pendientes programadas para este cliente.”
+
+
+
+7. ORDENAMIENTO DEL FUNNEL
+Regla general: los leads más recientes deben aparecer siempre arriba.
+Orden por defecto:
+Última actividad (más reciente primero).
+
+
+Opciones adicionales:
+Fecha de creación
+
+
+Propietario
+
+
+Fuente
+
+
+Valor potencial
+
+
+Orden alfabético
+
+
+
+8. FILTROS AVANZADOS — SIDEBAR DERECHA
+Filtros disponibles:
+Propietario (asesor)
+
+
+Estado del lead (Abierto / Cerrado ganado / Cerrado perdido)
+
+
+Fuente del lead
+
+
+Tipo de campaña
+
+
+Fecha de creación
+
+
+Fecha del último paso
+
+
+Fecha del último cambio de etapa
+
+
+Fecha de última interacción
+
+
+Valor del lead
+
+
+Etiquetas
+
+
+Proyecto / Propiedad
+
+
+Tareas (pendientes / vencidas)
+
+
+Campos personalizados
+
+
+Respuestas del formulario
+
+
+Citas próximas
+
+
+IA activa / IA pausada
+
+
+Must-have:
+Botón “Aplicar filtros”
+
+
+Botón “Limpiar filtros”
+
+
+
+9. INTERACCIONES DEL FUNNEL
+9.1. Drag & Drop entre columnas
+Al mover una tarjeta:
+Se actualiza la etapa del lead.
+
+
+Se registra fecha de cambio de etapa.
+
+
+Se registra en el histórico del lead (para reportes).
+
+
+Puede disparar automatizaciones:
+
+
+Mensajes automáticos
+
+
+Secuencias de IA
+
+
+Tareas
+
+
+Cambios en etiquetas
+
+
+
+10. VISTA LISTA (ALTERNATIVA A KANBAN)
+Debe mostrar:
+Nombre
+
+
+Propietario
+
+
+Fuente
+
+
+Etapa
+
+
+Última interacción
+
+
+Etiquetas
+
+
+Indicador de tareas
+
+
+Todas las acciones rápidas
+
+
+Ideal para bases grandes.
+
+11. AÑADIR OPORTUNIDAD
+Al pulsar “Añadir oportunidad”:
+Formulario con:
+Nombre
+
+
+Teléfono
+
+
+Email
+
+
+Proyecto / Propiedad
+
+
+Fuente
+
+
+Etiquetas iniciales
+
+
+Notas opcionales
+
+
+Asesor asignado (si aplica)
+
+
+Acciones:
+Guardar
+
+
+Guardar y abrir chat
+
+
+Guardar y asignar asesor
+
+
+
+12. PRIORIDAD VISUAL DE LEADS NUEVOS
+Las tarjetas deben tener:
+Badge “Nuevo” (leads < 24h)
+
+
+Badge “Reciente” (leads < 48h)
+
+
+Para generar urgencia en los asesores.
+
+13. INTEGRACIÓN CON IA (RECOMENDADO)
+En cada tarjeta:
+Chip “IA activa”
+
+
+Chip “IA pidió ayuda”
+
+
+Chip “IA pausada”
+
+
+Permite que los agentes identifiquen rápido qué chats necesitan intervención humana.
+
+
+CALENDARIO
+Ventana de calendario para que organicen sus citas:
+
+https://api.leadconnectorhq.com/widget/booking/qqDUCX1cBnGuGYgsVW4O
+
+https://app.gohighlevel.com/v2/location/HLFO0IfwARTChvxT3QvS/settings/calendars
+1. OBJETIVO DEL MÓDULO “CALENDARIO”
+El calendario debe permitir a los asesores:
+Ver todas sus citas en una vista clara.
+
+
+Crear citas presenciales o virtuales.
+
+
+Ver y gestionar llamadas programadas.
+
+
+Filtrar por asesor, proyecto o tipo de evento.
+
+
+Evitar choques de horarios.
+
+
+Ver disponibilidad del equipo en tiempo real.
+
+
+Recibir alertas cuando una cita está próxima.
+
+
+
+2. VISTAS DISPONIBLES
+El módulo tiene 3 vistas principales:
+2.1. Vista del calendario (tipo Google Calendar)
+Vista semanal, diaria o mensual.
+Muestra:
+Citas presenciales
+
+
+Citas virtuales
+
+
+Llamadas programadas
+
+
+Bloqueos de disponibilidad
+
+
+Cada evento tiene color y etiqueta según su tipo.
+
+2.2. Vista de lista (tabla de citas)
+Perfecta para ver mucho volumen.
+Columnas:
+Título de la cita
+
+
+Lead (contacto)
+
+
+Estado (Confirmada, Pendiente, Reagendada, Cancelada)
+
+
+Fecha y hora
+
+
+Proyecto / Calendario
+
+
+Asesor asignado
+
+
+Acciones (…)
+
+
+
+2.3. Configuración del calendario
+Aquí se define:
+Calendarios por proyecto (ej. “Los Lagos visitas”)
+
+
+Disponibilidad de asesores
+
+
+Bloqueos de tiempo
+
+
+Tipos de eventos permitidos (cita presencial, virtual, llamada, visita técnica, etc.)
+
+
+Zona horaria del CRM
+
+
+Permisos (quién puede ver qué)
+
+
+
+3. TIPOS DE EVENTOS (NUEVA ESTRUCTURA)
+Muy importante para ti: Las citas no son lo único que se agenda.
+Debemos incluir estos 4 tipos de eventos:
+3.1. Cita presencial
+Color: azul
+
+
+Icono: ubicación/pin
+
+
+Datos obligatorios:
+
+
+Lugar físico
+
+
+Asesor asignado
+
+
+Lead
+
+
+Proyecto
+
+
+Duración
+
+
+3.2. Cita virtual
+Color: verde
+
+
+Icono: cámara/video
+
+
+Datos obligatorios:
+
+
+Link de videollamada (Google Meet, Zoom, etc.)
+
+
+Asesor
+
+
+Lead
+
+
+Proyecto
+
+
+Duración
+
+
+3.3. Llamada programada (NUEVO)
+Color: amarillo
+
+
+Icono: teléfono
+
+
+Datos obligatorios:
+
+
+Número
+
+
+Lead
+
+
+Motivo de la llamada
+
+
+Duración estimada
+
+
+3.4. Horario bloqueado
+Color: gris
+
+
+Icono: candado
+
+
+Para:
+
+
+Almuerzos
+
+
+Capacitaciones
+
+
+Indisponibilidad
+
+
+Eventos del equipo
+
+
+
+4. CREACIÓN DE UNA CITA (MODAL COMPLETO)
+Cuando el asesor hace clic en “+ Nueva cita”, aparece el modal.
+4.1. Sección izquierda: Configuración del evento
+Campos obligatorios:
+Tipo de evento
+
+
+Presencial
+
+
+Virtual
+
+
+Llamada
+
+
+Bloqueo de agenda
+
+
+Calendario
+ (Proyecto o rubro, ej: “Los Lagos visitas”)
+
+
+Título de la cita
+
+
+Ej: “Visita condominio Los Lagos”
+
+
+Descripción (opcional)
+
+
+Asesor dueño de la cita
+
+
+No todos deben poder cambiar esto
+
+
+Un admin sí
+
+
+Fecha
+
+
+Hora de inicio — Hora final
+
+
+Estado inicial:
+
+
+Confirmada
+
+
+Pendiente
+
+
+Cancelada
+
+
+Reagendada
+
+
+Campos adicionales según tipo
+Cita presencial:
+Dirección o ubicación fija (mapa opcional)
+
+
+Punto de encuentro
+
+
+Cita virtual:
+Enlace de videollamada
+
+
+Botón “Generar enlace automático (Google Meet)”
+
+
+Llamada:
+Número prellenado desde el lead
+
+
+Motivo de la llamada
+
+
+Duración estimada (15, 30, 45 min…)
+
+
+Bloqueo:
+Categoría (almuerzo, reunión interna, no disponible)
+
+
+
+4.2. Sección derecha: Lead y notas
+1. Seleccionar contacto
+Búsqueda rápida por nombre, correo o teléfono
+
+
+Mostrar avatar + etiquetas + etapa
+
+
+2. Notas internas
+Para que otros asesores sepan contexto.
+
+5. VISTA DEL CALENDARIO (DETALLE UI)
+5.1. Barra superior del calendario
+Controles:
+Hoy
+
+
+Navegar semanas/días/mes
+
+
+Selector de rango
+
+
+Selector de vista:
+
+
+Día
+
+
+Semana
+
+
+Mes
+
+
+Botón “+ Nuevo”
+
+
+Botón “Gestionar la vista”
+
+
+Notificaciones de citas próximas
+
+
+
+5.2. Colores de eventos
+Azul = Cita presencial
+
+
+Verde = Cita virtual
+
+
+Amarillo = Llamada programada
+
+
+Gris = Bloqueo
+
+
+
+5.3. Información dentro del bloque de la cita
+Cada bloque debe mostrar:
+Título
+
+
+Nombre del lead
+
+
+Hora
+
+
+Tipo (icono)
+
+
+Estado (confirmada, reagendada, cancelada)
+
+
+Si la IA debe enviar recordatorios
+
+
+Hover:
+Mostrar detalles completos
+
+
+Mostrar botones:
+
+
+Editar
+
+
+Cancelar
+
+
+Reagendar
+
+
+Click:
+Abre modal completo de la cita
+
+
+
+6. FILTROS DEL CALENDARIO
+En la barra lateral (como en tu screenshot):
+Filtrar por:
+1. Tipo de evento:
+Todo
+
+
+Citas
+
+
+Llamadas
+
+
+Bloqueos
+
+
+2. Usuario / asesor:
+Lista de asesores con checkboxes
+
+
+Mostrar disponibilidad cruzada
+
+
+Opción: “Ver más (+17)”
+
+
+3. Calendario / Proyecto:
+Los Lagos visitas
+
+
+Ardenna visitas
+
+
+etc.
+
+
+4. Estado de la cita:
+Confirmada
+
+
+Reagendada
+
+
+Cancelada
+
+
+Pendiente
+
+
+5. Fecha:
+Hoy
+
+
+Próximos 7 días
+
+
+Esta semana
+
+
+Rango personalizado
+
+
+
+7. ALERTAS Y AUTOMATIZACIONES
+7.1. Recordatorios automáticos
+La IA debe enviar:
+Recordatorio 2 horas antes
+
+
+Recordatorio 30 minutos antes
+
+
+(Y si es visita presencial, confirmar ubicación)
+7.2. Citas próximas (alerta roja)
+Si hay una cita dentro de los próximos 15 minutos, el sistema muestra:
+Popup
+
+
+Sonido
+
+
+Tarjeta roja en dashboard:
+ “Tienes una cita en 15 minutos con [Nombre]”
+
+
+7.3. Reprogramación automática
+Cuando la hora actual supera la hora de una cita:
+Si no fue marcada como “Realizada”:
+
+
+preguntar: “¿Asistió el cliente?”
+
+
+Sí → mover a etapa “Visita realizada”
+
+
+No → marcar como no-show y crear tarea de seguimiento
+
+
+
+8. INTEGRACIÓN CON IA Y CHAT
+Cuando se crea una cita:
+8.1. La IA envía automáticamente:
+Para visitas virtuales:
+“Hola [Nombre], tu cita virtual está confirmada para [fecha/hora]. Este es el enlace: [link]. Te recordaremos 2 horas antes.”
+Para visitas presenciales:
+“Hola [Nombre], tu visita al proyecto está confirmada para [fecha/hora]. Este es el punto de encuentro: [dirección]. Te recordaremos antes de la cita.”
+Para llamadas:
+“Hola [Nombre], te llamaré el [día] a las [hora]. Por favor estate pendiente.”
+
+9. REGLAS IMPORTANTES
+Regla 1 — No permitir citas simultáneas del mismo asesor
+(Excepto bloqueo interno)
+Regla 2 — No permitir citas en el pasado
+Regla 3 — Las llamadas programadas son citas, y deben verse en el calendario
+Regla 4 — Si una cita se marca como “no asistida”, la IA debe programar una secuencia de recuperación.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Requerimientos:
+Debe tener app IOS y Android.
+
+Funcionalidades del chatbot:
+Memoria para que vaya aprendiendo y estudiando las conversaciones.
+Memoria para que vaya mostrando las preguntas frecuentes y que no sabe cómo responder para que el usuario vaya enseñando cuáles son las respuestas.
+Top preguntas, y preguntas frecuentes
+Análisis de sentimientos.
+(Lahaus tiene un tablero de por que no agendan visita) hay que revisar.
+Round Robin - Para que cada asesor le lleguen automáticamente el lead
+Integración son Sylar para llamadas!! Para el mercado inmobiliario es muy necesario que el asesor pueda llamar. Para eso nos podriamos integrar con una empresa que presta este servicio.
+Mirar cómo se harían los flujos automáticos, cuando haya eventos, promociones específicas, etc. - ¿Cómo se lo podríamos hacer a los usuarios muy fácil? para que no tengan que armar flujos
+En la app - un push (notificación cuando un usuario necesite ayuda humana) 
+
+
+
+
+
+MÓDULO DE CARTERA
+
+
+
+
+
+
+
+10. Agentes internos para la venta de YAVE
+
+
+1. Agente de Perfilado Inicial (Lead Profiler)
+Objetivo: Procesar y entender automáticamente al prospecto apenas llega desde Meta, Google Ads o TikTok Ads.
+Funciones principales:
+
+El agente debería poder responder casi como un himno y presentarse como el comercial. Es decir que si el lead lo tiene el asesor: Kevin, el actúe como Kevin
+Analiza en tiempo real la información enviada por el formulario.
+
+
+Determina si el prospecto realmente está interesado en el CRM.  
+
+
+Identifica el tipo de necesidad del prospecto (ej: CRM para inmobiliarias, para ventas en general, dudas, demo, etc.).
+
+
+Tareas específicas:
+Extraer campos del formulario: nombre, correo, teléfono, empresa (si existe), pregunta/respuesta abierta.
+
+
+Detectar intención usando NLP (interesado, curioso, solo preguntando, buscando demo, venta inminente).
+
+
+Clasificar el prospecto: frío, templado o caliente.
+
+
+Enviar el perfil del lead al Agente de Priorización.
+
+
+
+2. Agente de Priorización (Lead Scoring AI)
+Objetivo: Asignar automáticamente una puntuación para que el equipo comercial sepa a qué leads atender primero.
+Funciones principales:
+Analiza la información del Agente de Perfilado.
+
+
+Calcula un puntaje de 1 a 100.
+
+
+Define prioridad: Alta, Media, Baja.
+
+
+Tareas específicas:
+Evaluar la intención detectada.
+
+
+Identificar señales de compra (urgencia, claridad del mensaje, menciones a demos, dolor actual).
+
+
+Detectar palabras clave de compra (“quiero implementar”, “quiero CRM”, “¿cuánto vale?”, “me interesa”).
+
+
+Clasificar automáticamente y enviar al Agente de Seguimiento.
+
+
+
+3. Agente de Seguimiento Automatizado (Nurturing AI)
+Objetivo: Mantener vivo el interés del prospecto sin intervención humana.
+Funciones principales:
+Enviar correos, WhatsApps o mensajes automáticos según la etapa del lead.
+
+
+Nutrir al prospecto con contenido relevante.
+
+
+Tareas específicas:
+Enviar mensaje de “Bienvenida + ¿Cómo puedo ayudarte?” inmediatamente.
+
+
+Enviar secuencias automatizadas:
+
+
+Presentación del CRM
+
+
+Beneficios claves
+
+
+Casos de uso
+
+
+Invitación a agendar demo
+
+
+Adaptar mensajes según nivel (frío/templado/caliente).
+
+
+Detener la secuencia si un humano toma el control.
+
+
+
+4. Agente de Análisis de Comportamiento (Behavior Tracking AI)
+Objetivo: Identificar qué tan interesado está el prospecto según sus acciones.
+Funciones principales:
+Analizar interacción con correos, WhatsApp, web, documentos y recursos.
+
+
+Tareas específicas:
+Registrar:
+
+
+Aperturas de correo
+
+
+Clics
+
+
+Visitas a landing page
+
+
+Tiempo de lectura
+
+
+Detectar señales de compra (clic en “agendar demo”, “planes y precios”).
+
+
+Enviar información actualizada al Agente de Priorización para recalcular score si es necesario.
+
+
+
+5. Agente de Integración con Redes Sociales (Social Listener AI)
+Objetivo: Mantener activo al prospecto mediante contenido relevante en redes.
+Funciones principales:
+Aportar contenido automatizado cuando corresponda.
+
+
+Analizar interacción del prospecto en cada plataforma.
+
+
+Tareas específicas:
+Enviar mensaje por whatsapp. 5 contactos.
+
+
+Adaptar contenido según la plataforma.
+
+
+Detectar si el prospecto interactúa con los anuncios o publicaciones.
+
+
+
+6. Agente de Feedback Automatizado (Feedback Collector AI)
+Objetivo: Obtener información valiosa para mejorar ventas y producto.
+Funciones principales:
+Solicitar retroalimentación tras interacciones clave.
+
+
+Tareas específicas:
+Enviar encuestas automáticas tras:
+
+
+Demostraciones
+
+
+Llamadas
+
+
+Cierre o pérdida del lead
+
+
+Analizar feedback usando IA para detectar:
+
+
+Objeciones comunes
+
+
+Puntos débiles del proceso
+
+
+Oportunidades de mejora
+
+
+Generar reportes automáticos para el equipo.
+
+
+
+7. Agente de Optimización de Conversión (Conversion Optimizer AI)
+Objetivo: Mejorar el embudo de ventas en tiempo real.
+Funciones principales:
+Analizar abandono y pasos donde se pierden leads.
+
+
+Recomendar mejoras automáticas.
+
+
+Tareas específicas:
+Ver dónde más leads dejan de contestar.
+
+
+Detectar qué mensajes funcionan mejor (A/B testing automatizado).
+
+
+Recomendar ajustes de textos, tiempos, secuencias y propuestas.
+Guardar preguntas frecuentes en una biblioteca para entrenar al agente
+
+
+
+8. Agente de Personalización Avanzada (Hyper-Personalization AI)
+Objetivo: Enviar mensajes adaptados 100% al perfil del prospecto.
+Funciones principales:
+Enviar mensajes de recontacto único para cada lead.
+
+
+Ajustar tono, estilo y contenido según comportamiento.
+
+
+Tareas específicas:
+Detectar el tipo de negocio del prospecto y adaptar el discurso.
+
+
+Identificar dolores y enviar mensajes que respondan exactamente a ellos.
+
+
+Personalizar demos, planes, propuestas y correos.
+
+
+
+9. Agente de Coordinación Interna (Sales Coordinator AI)
+Objetivo: Mantener sincronizados a todos los comerciales y evitar duplicación de esfuerzos.
+Funciones principales:
+Notificar cambios de estado.
+
+
+Coordinar tareas entre comerciales.
+
+
+Evitar que dos comerciales contacten al mismo lead.
+
+
+Tareas específicas:
+Enviar notificaciones internas cuando:
+
+
+Se asigna un lead
+
+
+Un lead pide hablar con un asesor
+
+
+Crear tareas automáticas para los comerciales.
+
+
+
+10. Agente de Monitoreo de Respuesta (Response Watchdog AI)
+Objetivo: Asegurar que ningún lead quede sin respuesta humana.
+Funciones principales:
+Supervisar tiempos de respuesta del equipo comercial.
+
+
+Tareas específicas:
+Monitorear todas las conversaciones activas (WhatsApp, SMS, Messenger, correo).
+
+
+Si un lead pasa más de 2 horas sin respuesta, generar alerta automática a:
+
+
+Canal interno (WhatsApp)
+
+
+Supervisor
+
+
+Comercial asignado
+
+
+Llevar estadísticas del tiempo promedio de respuesta.
+
+
+Generar reportes semanales para control interno.
+
+
+
+Logica AGENTE BOT inmobiliaria:
+
+Aquí esta el tablero de MIRO: https://miro.com/welcomeonboard/VUMyN3owcjErSnVNanNvWVBGS2VaRUk1VjBQaTk2L20yWEMvYktnbE12bFBxUDJ6OVhDU2dYZXE4MHNCVXp5MmhpTDlRaFlWRjhZZ3dMWlBvQSsyd2Rqc1pFVWNvYmdJRjlUZHA1ampNY0gxcmpVQmdzUGRJMVV6dlBzM2dlNDNnbHpza3F6REdEcmNpNEFOMmJXWXBBPT0hdjE=?share_link_id=339226784030
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+VERSIÓN APP MOVIL - ASESOR
+
+Primera Pestaña: MENSAJES (look & feel de Whatsapp)
+Cuando este en modo administrador mostrar:
+
+
+
+
+Te dejo el acceso a Visito. Una plataforma IA para responder los mensajes del hotel.
+https://app.visitoai.com/auth/login?_gl=1*ahk3hw*_gcl_au*NzEzMDkyODQwLjE3NjAwNTM2MjM.*_ga*MTg0MDU3NDY1OC4xNzQ5MTU0MDU5*_ga_NJKVZRPM8V*czE3NjQ3MjU2NzEkbzI5JGcxJHQxNzY0NzI1Nzc0JGo2MCRsMCRoMA..
+Usuario: christianvcaro@gmail.com
+Contraseña: QWERTYUIOP 2025 *
+
+La app en la appstore se encuentra como visito
+Me gusta mucho que es muy simple. La IA responde muy bien, y te deja los mensajes que requieren tu atención de un humano las pone a un lado. Los mensajes administrados por la IA quedan en TODOS
+Podríamos añadirle funcionalidades de whatsapp para etiquetar las conversaciónes y filtrarlas.
+
+NOTIFICACIÓNES:
+notificar SOLO cuando el humano es necesario
+Se envía cuando:
+La IA no puede responder
+
+
+El cliente hace una pregunta clave
+
+
+El cliente pide llamada / cita
+
+
+Lead caliente detectado
+
+
+Cliente insiste después de X mensajes
+Notificación de tarea o cita:
+(mensajes distintos: que la notificación sea diferente para que no confunda al usuario y sepa visualmente y rapido que es un mensaje de notitificación de tarea o cita) y que el usuario pueda activar o desactivar este tipo de notificación.
+
+Una tarea vence
+Una llamada programada está por iniciar
+Una cita está por empezar
+
+
+
+
+
+
+
+IMPORTANTE poder rastrear por que canal entro el LEAD (Eso debe estar en la información del contacto
+
+
+CONVERSACIÓN:
+INFORMACIÓN DE CONTACTO:
+
+
+
+
+
+
+
+
+
+PESTAÑA: FUNNEL
+Todas las oportunidades del funnel solo puede observar los clientes asignados a ese usuario 
+
+
+Calendario
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Filtros:
+
+
+
+
+VERSIÓN APP MOVIL - ADMINISTRADOR
+
+DASHBOARD - para que pueda hacer seguimiento rápido de lo que está pasando con el equipo comercial y los leads.
+
+Creación de usuarios- modulo para que el administrador pueda crear usuario agentes este debe traer la lista de los usuarios creados y un boton de crear nuevo, tambien este modulo pueden cambiar contraseña y inactivar usuarios.
+
+Preguntar a la IA: Este modulo solo es para los administrador, es un chat con una IA enseñada a resolver cuestiones básicas de yave home adjunto foto  y que tambien tenga la informacion de los informes para que el administrador pregunte.
+
+
+
+Ejemplo: Un administrador pregunta como crear un usuario, la ida le enseña como y le da la opción de crearlo 
+
+
+
+
+
+
+
+
+
+
+Módulo calendario: Este módulo es igual del asesor pero con el privilegio de crear calendarios 
+
+Módulo: FUNNEL
+Todas las oportunidades del funnel pude modificar estados,nombres y teléfonos de todos los clientes de los asesores 
+
+
+Modulo Tareas pendientes: aqui el administrador puede crear tareas para los agentes y ver las tareas cumplidas y sin cumplir de ellos 
+
+Módulo Automatización: este módulo es donde el administrador puede editar, crear y eliminar automatizaciones.
+
+Modulo de pago: este modulo es para revisar las suscripción a la plataforma, aqui se podran ver los recibos y agregar métodos de pago 
+
+Modulo de preguntas frecuentes para el chat bot:
+
+Modulo de notificaciones: Centraliza alertas críticas, resúmenes diarios y recomendaciones de la IA para que el administrador tenga control total del negocio en tiempo real, sin necesidad de revisar múltiples pantallas.
+
+Modulo tiempo real: nuestra en tiempo real lo que esta haciendo cada asesor, ejemplo Asesor 1: llamando Asesor 2: desconectado Asesor 3 en visita Asesor 4 en chat
+
+Pendiente saber si podemos escuchar las llamadas en vivo desde la app o desde el pc , y tener un modo offline 

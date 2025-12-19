@@ -1,0 +1,142 @@
+.funnel-view {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.funnel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.funnel-header h1 {
+  font-size: 32px;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.funnel-select {
+  padding: 10px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+  cursor: pointer;
+}
+
+.funnel-board {
+  display: flex;
+  gap: 20px;
+  min-width: fit-content;
+  padding-bottom: 20px;
+}
+
+.funnel-column {
+  min-width: 300px;
+  max-width: 300px;
+  background: #f5f5f5;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.funnel-column-header {
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.funnel-column-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.client-count {
+  background: rgba(255, 255, 255, 0.3);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.funnel-column-content {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.client-card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.client-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.client-card h4 {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+  color: #1a1a2e;
+}
+
+.client-card p {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.client-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tag.temp-caliente {
+  background: #ff5252;
+  color: white;
+}
+
+.tag.temp-tibio {
+  background: #ffa726;
+  color: white;
+}
+
+.tag.temp-frio {
+  background: #64b5f6;
+  color: white;
+}
+
+.funnel-loading,
+.funnel-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  font-size: 18px;
+  color: #666;
+}
+
+
+
