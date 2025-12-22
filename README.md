@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # YAVE CRM - Sistema de Gestión Inmobiliaria
 
 CRM completo para inmobiliarias con funcionalidades de gestión de leads, chat, funnel de ventas, propiedades, calendario y dashboard. Desarrollado con Python (FastAPI), React y PostgreSQL.
@@ -219,3 +220,6 @@ Desarrollado con ❤️ para el sector inmobiliario
 
 
 
+=======
+# yave
+>>>>>>> 27cb0beda15ee7496defbdbf30d4b43478434a35
